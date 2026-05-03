@@ -1,0 +1,17 @@
+runtime: python310
+entrypoint: gunicorn -b :$PORT main:app
+
+instance_class: F2
+
+automatic_scaling:
+  min_instances: 1
+  max_instances: 2
+  target_cpu_utilization: 0.7
+
+env_variables:
+  TWITTER_API_KEY: 'YOUR_TWITTER_API_KEY'
+  TWITTER_API_SECRET: 'YOUR_TWITTER_API_SECRET'
+  TWITTER_ACCESS_TOKEN: 'YOUR_TWITTER_ACCESS_TOKEN'
+  TWITTER_ACCESS_TOKEN_SECRET: 'YOUR_TWITTER_ACCESS_TOKEN_SECRET'
+  RSS_URL: 'YOUR_RSS_URL'
+  POLLING_INTERVAL_MINUTES: '30'
